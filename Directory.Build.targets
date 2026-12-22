@@ -1,0 +1,19 @@
+<Project>
+  <!-- Empacota o módulo junto à API, sem expor seus tipos ao compilador de Presentation. -->
+  <Target Name="CopiarModulo" AfterTargets="Build" Condition="'$(MSBuildProjectName)' == 'Infrastructure'">
+    <ItemGroup>
+      <ArquivosModulo Include="$(TargetDir)**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArquivosModulo)"
+          DestinationFolder="$(MSBuildThisFileDirectory)Presentation/bin/$(Configuration)/$(TargetFramework)/modulos/%(RecursiveDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="PublicarModulo" AfterTargets="Publish" Condition="'$(MSBuildProjectName)' == 'Presentation'">
+    <ItemGroup>
+      <ArquivosPublicacao Include="$(TargetDir)modulos/**/*" />
+    </ItemGroup>
+    <Error Condition="'@(ArquivosPublicacao)' == ''" Text="Compile a solução na mesma configuração antes de publicar." />
+    <Copy SourceFiles="@(ArquivosPublicacao)" DestinationFolder="$(PublishDir)modulos/%(RecursiveDir)" />
+  </Target>
+</Project>

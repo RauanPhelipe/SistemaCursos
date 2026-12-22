@@ -1,0 +1,12 @@
+bin/
+obj/
+.idea/
+.vs/
+*.user
+*.suo
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+.env
