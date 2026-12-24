@@ -14,7 +14,7 @@ public sealed class CasosDeUsoMatricula(IMatriculaRepository matriculas, ICursoR
 
     public async Task<List<MatriculaDto>> ListarPorCursoAsync(int cursoId, CancellationToken ct)
     {
-        await ObterCursoAsync(cursoId, ct);
+        await cursos.ObterAsync(cursoId, ct);
         return await matriculas.ListarPorCursoAsync(cursoId, ct);
     }
 
@@ -46,7 +46,7 @@ public sealed class CasosDeUsoMatricula(IMatriculaRepository matriculas, ICursoR
     private async Task ValidarVinculoAsync(Matricula matricula, CancellationToken ct)
     {
         // Uma edição substitui a matrícula atual. Ela não entra nas duas contagens.
-        var curso = await ObterCursoAsync(matricula.CursoId, ct);
+        var curso = await cursos.ObterAsync(matricula.CursoId, ct);
         var outrosCursos = await matriculas.CursosDoAlunoAsync(matricula.AlunoNormalizado, matricula.Id, ct);
         int ocupadas = await matriculas.ContarPorCursoAsync(curso.Id, ct, matricula.Id);
         regras.ValidarVinculo(curso, outrosCursos, ocupadas);
@@ -54,7 +54,4 @@ public sealed class CasosDeUsoMatricula(IMatriculaRepository matriculas, ICursoR
 
     private async Task<Matricula> ObterMatriculaAsync(int id, CancellationToken ct)
         => await matriculas.BuscarAsync(id, ct) ?? throw new NaoEncontradoException("Matrícula não encontrada.");
-
-    private async Task<Curso> ObterCursoAsync(int id, CancellationToken ct)
-        => await cursos.BuscarAsync(id, ct) ?? throw new NaoEncontradoException("Curso não encontrado.");
 }

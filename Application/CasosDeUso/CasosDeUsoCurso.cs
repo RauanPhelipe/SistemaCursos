@@ -26,7 +26,7 @@ public sealed class CasosDeUsoCurso(ICursoRepository cursos, IMatriculaRepositor
     public Task<CursoDto> AtualizarAsync(int id, DadosCurso dados, CancellationToken ct)
         => unidade.ExecutarAsync(async () =>
         {
-            var curso = await ObterCursoAsync(id, ct);
+            var curso = await cursos.ObterAsync(id, ct);
             curso.Atualizar(dados.Nome, dados.CargaHoraria, dados.Descricao, dados.Vagas ?? curso.Vagas);
             bool nomeEmUso = await cursos.NomeEmUsoAsync(curso.NomeNormalizado, id, ct);
             int total = await matriculas.ContarPorCursoAsync(id, ct);
@@ -37,11 +37,8 @@ public sealed class CasosDeUsoCurso(ICursoRepository cursos, IMatriculaRepositor
 
     public async Task ExcluirAsync(int id, CancellationToken ct)
     {
-        var curso = await ObterCursoAsync(id, ct);
+        var curso = await cursos.ObterAsync(id, ct);
         regras.ValidarExclusao(await matriculas.ContarPorCursoAsync(id, ct));
         await cursos.ExcluirAsync(curso, ct);
     }
-
-    private async Task<Curso> ObterCursoAsync(int id, CancellationToken ct)
-        => await cursos.BuscarAsync(id, ct) ?? throw new NaoEncontradoException("Curso não encontrado.");
 }

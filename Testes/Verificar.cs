@@ -21,7 +21,22 @@ try
 }
 finally
 {
-    temporario.Delete(true);
+    for (int tentativa = 1; tentativa <= 10; tentativa++)
+    {
+        try
+        {
+            temporario.Delete(true);
+            break;
+        }
+        catch (IOException) when (tentativa < 10)
+        {
+            await Task.Delay(500);
+        }
+        catch (IOException)
+        {
+            Console.WriteLine($"Aviso: não foi possível remover a pasta temporária: {temporario.FullName}");
+        }
+    }
 }
 
 async Task ComServidorAsync(Func<HttpClient, Task> testar)

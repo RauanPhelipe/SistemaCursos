@@ -338,7 +338,7 @@ curl -i -X PUT http://localhost:5080/api/matriculas/1 \
 }
 ```
 
-**Situações previstas** — 400 para ID, nome ou data inválidos. 404 se faltar a matrícula ou o curso. 409 para duplicidade, quarto curso, falta de vaga ou conflito de gravação. 415 para mídia incompatível.
+**Situações previstas** — 400 para ID, nome, data ou cursoId inválidos. 404 se faltar a matrícula ou o curso. 409 para duplicidade, quarto curso, falta de vaga ou conflito de gravação. 415 para mídia incompatível.
 
 ### 09. Filtrar matrículas por curso
 
